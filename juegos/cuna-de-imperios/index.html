@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cuna de Imperios</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" class="hidden">
+  <header id="top">
+    <div class="stat hidden" id="sPlayer"></div>
+    <div class="stat" id="sTurn"></div>
+    <div class="stat click" id="sGold"></div>
+    <div class="stat click" id="sSci"></div>
+    <div class="stat click" id="sGov"></div>
+    <div class="spacer"></div>
+    <button id="bTech" title="Ciencia y gobierno"><i class=pi-sci></i><span> Ciencia</span></button>
+    <button id="bCities" title="Ciudades"><i class=pi-build></i><span> Ciudades</span></button>
+    <button id="bEnc" title="Enciclopedia histórica">📖<span> Enciclopedia</span></button>
+    <button id="bObj" title="Objetivos">🎯<span> Objetivos</span></button>
+    <button id="bDiplo" title="Diplomacia"><i class=pi-peace></i><span> Diplomacia</span></button>
+    <button id="bMenu" title="Menú">☰</button>
+  </header>
+  <div id="mapwrap">
+    <canvas id="map"></canvas>
+    <canvas id="mini" width="192" height="120"></canvas>
+    <div id="zoom"><button id="zin">+</button><button id="zout">−</button></div>
+    <div id="log"></div>
+    <div id="tip"></div>
+  </div>
+  <footer id="panel">
+    <div id="pInfo"></div>
+    <div id="pActions"></div>
+    <button id="bEnd">Fin del turno ⏎</button>
+  </footer>
+</div>
+
+<div id="modal" class="hidden">
+  <div class="box">
+    <div class="mhead"><h2 id="mTitle"></h2><button id="mClose">✕</button></div>
+    <div id="mBody"></div>
+    <div id="mButtons"></div>
+  </div>
+</div>
+
+<div id="start" class="hidden"><div id="startBox"></div></div>
+<div id="handoff" class="hidden"></div>
+<div id="busy" class="hidden"><div>Las demás civilizaciones están moviendo…</div></div>
+
+<script src="lz-string.min.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="maps.js"></script>
+<script src="history.js"></script>
+<script src="scen.js"></script>
+<script src="gfx.js"></script>
+<script src="game.js"></script>
+<script src="ai.js"></script>
+<script src="extra.js"></script>
+<script src="scorm.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

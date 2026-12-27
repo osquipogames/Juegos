@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Osquipo Games: juegos educativos para la asignatura de Geografía e Historia</title>
+<meta name="claude:search" content="Osquipo Games, portal de juegos educativos de Geografía e Historia para el aula, como una sala recreativa ordenada por épocas. Reúne juegos de estrategia, acción y plataformas, de los dinosaurios a la Guerra Fría, que se abren y se juegan dentro de la propia página. Se filtran por curso de ESO y por tipo de juego. Catálogo, ludoteca, arcade educativo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Rojo de recreativa como campo dominante, blanco para el catálogo, amarillo solo para jugar */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0f12);--ink:light-dark(#2a1015,#fbeeee);--soft:light-dark(#6d4a50,#cfaeb2);--line:light-dark(#ead9db,#472a30);--red:#a3162b;--deep:#6d0c1c;--go:#ffd23f;--goink:#2a1015}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+img{height:auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--red);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(24px,4vw,52px)}
+header h1{font-size:clamp(56px,8.2vw,104px);line-height:.9}
+header .sub{font-size:clamp(20px,2.2vw,26px);line-height:1.25;font-weight:700;margin:16px 0 0;text-wrap:balance}
+header p{margin:14px 0 22px;font-size:18px;max-width:34ch}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:6px;background:var(--go);color:var(--goink);font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #b98a00}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #b98a00}
+.scr{display:block;background:var(--deep);border-radius:18px;padding:clamp(10px,1.6vw,20px);text-decoration:none;box-shadow:inset 0 0 0 2px #0003}
+.scr img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.scr span{display:block;padding-top:10px;font-weight:500}
+@media(max-width:640px){header .in{grid-template-columns:minmax(0,1fr)}header p{margin-bottom:18px}}
+</style>
+<header><div class="in">
+  <div>
+    <h1>Osquipo Games</h1>
+    <p class="sub">Juegos educativos para la asignatura de Geografía e Historia</p>
+    <p>Elige una época y juega aquí mismo, en el ordenador o en el móvil. No hay que instalar nada.</p>
+    <a class="go" href="#catalogo" id="ver">Ver los juegos</a>
+  </div>
+  <a class="scr" href="#saga-del-norte"><img src="portada/hero.jpg" alt="Un guerrero vikingo combate en la playa de Lindisfarne" width="1280" height="720"><span>Saga del Norte: Lindisfarne, año 793</span></a>
+</div></header>
+
+<style>
+#filtros{display:flex;flex-wrap:wrap;gap:8px;padding-block:28px 8px}
+#filtros button{min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:6px;background:none;cursor:pointer;font-weight:500}
+#filtros button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:36px 24px;padding-block:20px 56px;padding-inline:0;margin:0;list-style:none}
+#lista li{display:flex;flex-direction:column}
+#lista .im{display:block;border-radius:10px;overflow:hidden;background:var(--deep)}
+#lista img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .25s}
+#lista .im:hover img{transform:scale(1.03)}
+#lista .an{font:600 21px/1.1 "Pixelify Sans",Rubik,sans-serif;color:light-dark(var(--red),#ff9aa6);margin:14px 0 4px}
+#lista h2{font:700 22px/1.2 Rubik,sans-serif}
+#lista p{margin:8px 0 10px}
+#lista .mt{color:var(--soft);font-size:15px;margin:0 0 14px}
+#lista .bt{margin-top:auto;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+#lista .en{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+footer{background:var(--red);color:#fff}
+footer .in{padding-block:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 40px}
+footer p{margin:0;max-width:60ch}
+</style>
+<main class="in" id="catalogo">
+  <div id="filtros" role="group" aria-label="Filtrar los juegos"></div>
+  <ul id="lista"></ul>
+</main>
+<footer><div class="in">
+  <p><b>Las partidas se guardan en este navegador.</b> Si cambias de dispositivo o borras los datos, empiezas de cero.</p>
+  <p><b>En el móvil,</b> gira la pantalla: casi todos los juegos se ven mejor en horizontal.</p>
+</div></footer>
+
+<style>
+#sala{position:fixed;inset:0;z-index:9;background:#120709;display:flex;flex-direction:column;color:#fff}
+#sala nav{display:flex;align-items:center;gap:8px;background:var(--deep);padding:0 8px;height:48px;flex:none}
+#sala b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+#sala nav button{min-height:44px;padding:0 12px;border:0;background:none;color:#fff;cursor:pointer;font-weight:500;white-space:nowrap}
+#marco{flex:1;position:relative}
+#marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#120709}
+#carga{position:absolute;inset:0;display:grid;place-items:center;font:600 24px "Pixelify Sans",sans-serif;text-align:center;padding:16px}
+@media(max-height:480px){#sala nav{height:36px}#sala nav button{min-height:36px}}
+dialog{border:0;border-radius:12px;padding:24px;max-width:360px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog p{margin:0 0 18px}
+dialog div{display:flex;gap:12px;flex-wrap:wrap}
+dialog .no{min-height:48px;padding:0 16px;border:2px solid var(--line);border-radius:6px;background:none;cursor:pointer;font-weight:500}
+</style>
+<div id="sala" hidden>
+  <nav><button id="salir">← Volver</button><b id="nom"></b><button id="full">Pantalla completa</button></nav>
+  <div id="marco"><div id="carga">Cargando el juego…</div></div>
+</div>
+<dialog id="seguro"><p><b>¿Salir del juego?</b><br>Puedes perder lo que no esté guardado.</p><div><button class="go" id="si">Salir</button><button class="no" id="no">Seguir jugando</button></div></dialog>
+
+<script>
+{
+// Para añadir un juego: carpeta en juegos/ID/ con su index.html, imagen en portada/ID.jpg y una línea aquí.
+// c = curso, t = tipo (estrategia | accion), en = id de la versión en inglés
+const J=[
+{id:'nido-perdido',n:'El nido perdido',a:'215-66 millones de años',c:'',t:'accion',m:'Plataformas',d:'Una cría de velocirráptor busca sus huevos por el Triásico, el Jurásico y el Cretácico, hasta el último día de los dinosaurios.'},
+{id:'cuna-de-imperios',n:'Cuna de Imperios',a:'Desde el 4000 a. C.',c:'',t:'estrategia',m:'Estrategia por turnos',d:'Funda ciudades, investiga y lleva a tu civilización de la Edad del Bronce a las estrellas.'},
+{id:'cruz-y-media-luna',n:'La cruz y la media luna',a:'476-1492',c:'2',t:'estrategia',m:'Estrategia por turnos',d:'Mil años de Edad Media: visigodos, Bizancio, Al-Ándalus, las Cruzadas y los Reyes Católicos.'},
+{id:'era-de-los-castillos',n:'La era de los castillos',a:'476-1492',c:'2',t:'estrategia',m:'Estrategia en tiempo real',d:'Levanta tu aldea, avanza por cuatro edades y defiende el castillo con uno de los 22 pueblos.'},
+{id:'saga-del-norte',n:'Saga del Norte',a:'793-1066',c:'2',t:'accion',m:'Lucha, 1 o 2 jugadores',d:'Navega con los vikingos de Lindisfarne a Constantinopla y Vinlandia, al estilo de las recreativas de los 90.'},
+{id:'knight-fighter',n:'Knight Fighter',a:'Baja Edad Media',c:'',t:'accion',m:'Lucha con preguntas, 1 o 2 jugadores, en inglés',d:'Responde antes que tu rival para golpear: economía, ciudades, monarquía y peste negra.'},
+{id:'tercios-y-galeones',n:'Tercios y galeones',a:'1492-1700',c:'2',t:'estrategia',m:'Estrategia por turnos',d:'Dos campañas: las guerras de Europa, y la exploración, conquista y colonización de América.'},
+{id:'libertad-o-muerte',n:'Libertad o Muerte',a:'1789-1801',c:'3',t:'estrategia',m:'Estrategia por turnos',d:'La Revolución Francesa desde dentro: jacobinos, girondinos, realistas o una potencia europea.'},
+{id:'aguilas-del-emperador',n:'Las Águilas del Emperador',a:'1803-1815',c:'3',t:'estrategia',m:'Estrategia por turnos',d:'Las guerras napoleónicas con quince países, de Austerlitz a Waterloo.'},
+{id:'tierra-de-nadie',n:'Tierra de nadie',a:'1914-1918',c:'',t:'accion',m:'Plataformas, rescate y puntería',d:'La Primera Guerra Mundial en doce pantallas: lleva mensajes, salva a la patrulla y derriba fortines.'},
+{id:'situacion-mad',n:'Situación MAD',a:'1947-1991',c:'4',t:'estrategia',m:'Estrategia en tiempo real',d:'La Guerra Fría con 14 países: gana tu frente sin provocar la guerra nuclear.',en:'mad-situation-en'},
+{id:'ecos-de-la-particion',n:'Ecos de la partición',a:'1947-2025',c:'',t:'estrategia',m:'Estrategia por turnos',d:'Dirige la India o Pakistán desde la independencia y mantén el país unido y estable.'}
+];
+const F=[['Todos',()=>1],['2.º ESO',j=>j.c=='2'],['3.º ESO',j=>j.c=='3'],['4.º ESO',j=>j.c=='4'],['Estrategia',j=>j.t=='estrategia'],['Acción',j=>j.t=='accion']];
+const $=i=>document.getElementById(i);
+let f=0;try{f=+localStorage.getItem('portal-filtro')||0}catch{}
+if(!F[f])f=0;
+function pinta(){
+  $('filtros').innerHTML=F.map((x,i)=>`<button id="f${i}" aria-pressed="${i==f}">${x[0]}</button>`).join('');
+  $('lista').innerHTML=J.filter(F[f][1]).map(j=>`<li><a class="im" href="#${j.id}" tabindex="-1" aria-hidden="true"><img src="portada/${j.id}.jpg" alt="" width="800" height="500" loading="lazy"></a><div class="an">${j.a}</div><h2>${j.n}</h2><p>${j.d}</p><p class="mt">${j.c?j.c+'.º ESO · ':''}${j.m}</p><div class="bt"><a class="go" href="#${j.id}" aria-label="Jugar a ${j.n}">Jugar</a>${j.en?`<a class="en" href="#${j.en}">Jugar en inglés</a>`:''}</div></li>`).join('');
+}
+$('filtros').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=+b.id.slice(1);try{localStorage.setItem('portal-filtro',f)}catch{}pinta();$('f'+f).focus()};
+pinta();
+
+let abierto='',y=0;
+function ruta(){
+  const h=location.hash.slice(1),j=J.find(j=>j.id==h||j.en==h);
+  if(!j){ if(abierto)cierra(); return }
+  if(abierto==h)return;
+  if(!abierto)y=scrollY;
+  abierto=h;$('seguro').open&&$('seguro').close();
+  $('marco').querySelector('iframe')?.remove();
+  $('nom').textContent=j.en==h?'MAD Situation':j.n;
+  $('carga').hidden=false;$('sala').hidden=false;document.body.style.overflow='hidden';
+  const i=document.createElement('iframe');
+  i.src='juegos/'+h+'/index.html';i.title=j.n;i.allow='fullscreen; autoplay; gamepad';i.allowFullscreen=true;
+  i.onload=()=>{$('carga').hidden=true;i.focus();try{i.contentWindow.focus()}catch{}};
+  $('marco').append(i);
+}
+function cierra(){
+  abierto='';$('marco').querySelector('iframe')?.remove();
+  $('sala').hidden=true;document.body.style.overflow='';
+  if(document.fullscreenElement)document.exitFullscreen();
+  scrollTo(0,y);
+}
+$('salir').onclick=()=>$('seguro').showModal();
+$('no').onclick=()=>{$('seguro').close();$('marco').querySelector('iframe')?.focus()};
+$('si').onclick=()=>{$('seguro').close();cierra();history.replaceState(null,'','#catalogo')};
+if(!document.fullscreenEnabled)$('full').hidden=true;
+$('full').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('sala').requestFullscreen();p?.catch(()=>{$('full').hidden=true})};
+addEventListener('hashchange',ruta);ruta();
+}
+</script>
+</body>
+</html>
