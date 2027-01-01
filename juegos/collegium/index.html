@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Collegium: las calles de Roma</title>
+<meta name="claude:search" content="Juego de acción y mundo abierto en 3D ambientado en la Roma de los años 58 a 27 a. C., de Clodio y Milón a César y Augusto El jugador es Corvo, un exlegionario de la Subura que lucha por su barrio. Incluye 24 misiones en cuatro actos, peleas callejeras, barrios que conquistar, caballos, carreras de cuadrigas, tejados que trepar y tablillas de historia. En español, para móvil y ordenador.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="js/letras.css">
+<style>
+:root{color-scheme:dark;--rojo:#9d2a1d;--negro:#160f0d;--ocre:#e6ae3e;--yeso:#f7ecd6;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--negro);color:var(--yeso);font:17px/1.4 'Alegreya Sans','Gill Sans','Trebuchet MS',sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Forum,'Times New Roman',serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:3px;min-height:46px;padding:8px 18px;background:var(--rojo);color:var(--yeso);font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+#lienzo{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#sol{position:fixed;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;mix-blend-mode:screen}#sol::before{content:'';position:absolute;width:130vmax;height:130vmax;left:-65vmax;top:-65vmax;background:radial-gradient(circle,rgba(255,226,170,.75) 0,rgba(255,190,110,.32) 14%,rgba(255,160,80,.1) 34%,transparent 60%)}
+#vin{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(38,16,6,.3) 100%)}
+#portada{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(24px + var(--st)) calc(24px + var(--sr)) calc(26px + var(--sb)) calc(24px + var(--sl));background:linear-gradient(to top,rgba(22,12,9,.9) 0,rgba(22,12,9,.5) 36%,transparent 70%),linear-gradient(to right,rgba(22,12,9,.55),transparent 55%),var(--foto) 82% 60%/cover #160f0d}
+#portada h1{font-size:clamp(52px,13vw,124px);letter-spacing:.02em;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+#portada .s{font-size:clamp(18px,2.6vw,24px);max-width:34em;margin:6px 0 18px}
+#inicio .bs{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}#inicio .bs button{min-width:180px;text-align:left}#inicio small{display:block;font-weight:400}
+.sec{background:rgba(247,236,214,.16)}
+#inicio label{display:inline-flex;gap:10px;align-items:center;margin-top:14px}
+select{background:#3a221b;border:0;border-radius:3px;min-height:44px;padding:6px 12px}
+#inicio p{margin:12px 0 0;font-size:15px;max-width:56em}
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud>*{position:absolute}
+#est{left:calc(14px + var(--sl));top:calc(12px + var(--st));width:min(210px,42vw)}
+.barra{height:13px;background:rgba(22,15,13,.72);border-radius:2px;padding:2px;margin-bottom:4px}.barra i{display:block;height:100%;background:#c8362a;border-radius:1px}.barra.a{height:9px;width:78%}.barra.a i{background:var(--ocre)}
+#est p{margin:4px 0 0;font-weight:700;font-size:16px;text-shadow:0 1px 3px #000}
+#infamia{margin-top:5px;font-weight:700;font-size:15px;text-shadow:0 1px 3px #000}#infamia::after{content:'';display:block;height:5px;width:110px;margin-top:2px;background:linear-gradient(90deg,#ff5a3a calc(var(--n)*20%),rgba(22,15,13,.7) 0)}
+#mini{right:calc(12px + var(--sr));top:calc(12px + var(--st));width:clamp(104px,24vmin,168px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px var(--negro),0 0 0 5px var(--ocre);pointer-events:auto;cursor:pointer}
+#bMenu{right:calc(12px + var(--sr));top:calc(22px + var(--st) + clamp(104px,24vmin,168px));min-height:40px;padding:4px 14px;pointer-events:auto;background:rgba(22,15,13,.75);width:clamp(104px,24vmin,168px)}
+#objetivo{left:calc(14px + var(--sl));top:calc(98px + var(--st));max-width:min(330px,54vw);background:rgba(22,15,13,.66);padding:8px 12px;border-radius:3px}
+#objT{font-weight:700;line-height:1.2}#objS{font-size:15px;color:#f3cf86}
+#avisos{left:50%;transform:translateX(-50%);bottom:calc(96px + var(--sb));text-align:center;width:min(480px,58vw)}
+#avisos p{margin:4px auto 0;width:fit-content;background:rgba(22,15,13,.75);padding:3px 12px;border-radius:3px;transition:opacity .5s}#avisos .b{background:var(--rojo);font-weight:700}#avisos .f{opacity:0}
+#jefe{left:50%;transform:translateX(-50%);top:calc(12px + var(--st));width:min(300px,32vw);text-align:center;background:rgba(22,15,13,.72);padding:5px 10px 8px;border-radius:3px;box-sizing:border-box}#jefe b{display:block;font:20px/1.1 Forum,serif;color:#ffdc94}#jefe div{height:9px;margin-top:4px;background:rgba(22,15,13,.75);border-radius:2px;overflow:hidden}#jefe i{display:block;height:100%;background:#d9772b}
+#titular{left:0;right:0;top:19%;text-align:center;opacity:0;transition:opacity .5s;padding:14px 20px;background:linear-gradient(90deg,transparent,rgba(120,28,18,.82) 28% 72%,transparent)}#titular.on{opacity:1}
+#titular h2{font-size:clamp(32px,6.4vw,56px)}#titular small{font-size:17px;color:#ffdc94}#titular p{margin:4px 0 0}
+#ayuda{left:50%;transform:translateX(-50%);top:calc(12px + var(--st));width:min(430px,38vw);text-align:center;background:var(--yeso);color:#2a1610;padding:8px 14px;border-radius:3px;opacity:0;transition:opacity .4s}#ayuda.on{opacity:1}
+#acc{left:50%;transform:translateX(-50%);bottom:calc(40px + var(--sb));background:var(--yeso);color:#2a1610;font-weight:700;padding:7px 14px;border-radius:3px;text-align:center;max-width:52vw}
+kbd{font:inherit;background:var(--rojo);color:var(--yeso);border-radius:3px;padding:1px 9px;margin-right:9px}
+#mantC{left:50%;transform:translateX(-50%);bottom:calc(32px + var(--sb));width:200px;height:5px}#mant{display:block;height:100%;width:0;background:var(--ocre)}
+#rival{left:0;top:0;width:0;height:0}#rival i{position:absolute;left:-26px;height:6px;background:#e23c2a;max-width:52px;box-shadow:0 0 0 1.5px var(--negro)}#rival.ojo::after{content:'!';position:absolute;left:-7px;top:-40px;font:700 36px/1 Forum,serif;color:#ffd04a;text-shadow:0 0 5px #000,0 0 2px #000}
+#rival{display:block}#flota i{position:absolute;left:0;top:0;font-style:normal;font-weight:700;color:#ffd97a;text-shadow:0 1px 3px #000}
+#arma{left:calc(14px + var(--sl));bottom:calc(14px + var(--sb));pointer-events:auto;background:rgba(22,15,13,.72);text-align:left;font-weight:400;min-height:44px;line-height:1.15;padding:6px 14px}#arma b{display:block}
+.t{display:none}
+.tactil .t{display:grid;place-items:center;pointer-events:auto;position:absolute;border-radius:50%;padding:0;min-height:0;background:rgba(22,15,13,.55);box-shadow:inset 0 0 0 2px rgba(247,236,214,.6);touch-action:none;width:58px;height:58px}.t svg{width:58%;height:58%;fill:none;stroke:var(--yeso);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.t.ap{background:var(--ocre)!important}
+.tactil #bAta{width:80px;height:80px;right:calc(20px + var(--sr));bottom:calc(26px + var(--sb));background:rgba(157,42,29,.82)}
+.tactil #bBlo{right:calc(110px + var(--sr));bottom:calc(20px + var(--sb))}.tactil #bEsq{right:calc(104px + var(--sr));bottom:calc(86px + var(--sb))}.tactil #bSal{right:calc(36px + var(--sr));bottom:calc(116px + var(--sb))}.tactil #bPie{right:calc(174px + var(--sr));bottom:calc(22px + var(--sb));width:46px;height:46px}
+.tactil #bAcc{right:calc(168px + var(--sr));bottom:calc(82px + var(--sb));background:rgba(230,174,62,.9);width:64px;height:64px}.tactil #bAcc svg{stroke:#2a1610}.tactil #bAcc[hidden]{display:none!important}
+.tactil #arma{bottom:auto;top:calc(58px + var(--st));left:auto;right:calc(28px + var(--sr) + clamp(104px,24vmin,168px));top:calc(12px + var(--st))}
+.tactil #acc{bottom:calc(158px + var(--sb));max-width:46vw;font-size:15px}.tactil #avisos{bottom:calc(196px + var(--sb))}.tactil #mantC{bottom:calc(150px + var(--sb))}
+.tactil #ayuda{top:auto;bottom:calc(200px + var(--sb));width:min(430px,76vw)}
+#palanca{display:none;position:fixed;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:rgba(22,15,13,.34);box-shadow:inset 0 0 0 2px rgba(247,236,214,.5);pointer-events:none}#palanca.on{display:block}#palanca.corre{box-shadow:inset 0 0 0 4px var(--ocre)}#pomo{position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:rgba(247,236,214,.85);transform:translate(-50%,-50%)}
+.habla #hud>*{visibility:hidden}.grave #hud::before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 110px 20px rgba(190,20,8,.62)}
+#dialogo{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + var(--sb));width:min(700px,calc(100vw - 28px));background:rgba(22,15,13,.92);padding:16px 20px 14px;border-radius:4px;cursor:pointer;max-height:80vh;overflow:auto}
+#dialogo.con{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;grid-template-rows:auto 1fr auto}#dialogo.con>*{grid-column:2}#dialogo.con #diP{grid-column:1;grid-row:1/5;width:clamp(92px,17vw,150px);border-radius:3px;display:block;align-self:center}#dialogo.con #diP.esc{width:clamp(130px,27vw,230px);max-height:52vh;object-fit:cover;aspect-ratio:1}#dialogo.con #diP.obj{width:84px}
+#rI{display:block;margin:12px auto 10px;width:min(300px,64vw,44vh);aspect-ratio:1;object-fit:cover;border-radius:4px}details img{float:left;width:min(210px,42vw);margin:2px 16px 10px 0;border-radius:3px}details p{overflow:hidden}#est p{display:flex;align-items:center;gap:4px}#est p img{width:26px;height:26px}#est p span{margin-right:8px}#arma{display:flex;align-items:center;gap:8px}#arma img{width:36px;height:36px}#diN{font:26px/1 Forum,serif;color:#ffd58a}#diN:empty{display:none}#diT{font-size:20px;line-height:1.35;margin:6px 0 0;min-height:2.7em}#dialogo.nar #diT{min-height:1.35em}#diS{display:block;text-align:right;color:#f3cf86;font-size:15px}
+#diO{display:grid;gap:8px;margin-top:10px}#diO:empty{display:none}#diO button{text-align:left;font-weight:400;font-size:17px;line-height:1.2}
+.cap{position:fixed;inset:0;background:rgba(22,12,9,.95);display:flex;flex-direction:column;padding:calc(14px + var(--st)) calc(18px + var(--sr)) calc(14px + var(--sb)) calc(18px + var(--sl))}
+.cap header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}#mNav{display:flex;gap:6px;flex-wrap:wrap}#mNav button{background:none;font:400 23px/1 Forum,serif;padding:6px 10px;min-height:44px}#mNav [aria-pressed=true]{background:var(--rojo)}#mD{margin-left:auto;font-weight:700;color:#ffd58a}
+#mC{flex:1;overflow:auto;touch-action:pan-y;min-height:0;max-width:1000px;width:100%;margin:0 auto}#mC.mapa{max-width:none;overflow:hidden}#gran{width:100%;display:block;touch-action:none;cursor:grab;border-radius:3px}#mLey{margin:8px 0 0;font-size:15px}
+#mC h3{font-size:26px;margin:20px 0 8px}#mC label{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;border-bottom:1px solid rgba(247,236,214,.16)}#mC input[type=range]{width:min(220px,44vw);accent-color:var(--ocre);min-height:44px}#mC input[type=checkbox]{width:26px;height:26px;accent-color:var(--ocre)}
+.fama{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fama span{display:block;font-size:15px}.fama b{font:400 clamp(20px,4vw,30px)/1.1 Forum,serif;color:#ffd58a}
+#lB{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:4px 22px}#lB li{display:flex;gap:10px;align-items:center;min-height:36px}#lB i{width:14px;height:14px;border-radius:50%;flex:none}#lB span{margin-left:auto;font-size:15px;text-align:right}
+details{border-bottom:1px solid rgba(247,236,214,.16)}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:700}details p{margin:0 0 14px;max-width:66ch}.no{opacity:.5}.nota{font-size:15px;margin-top:18px}
+.bs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.cen{align-items:center;justify-content:center;text-align:center;background:rgba(30,12,8,.88);overflow:auto}.cen>div{max-width:620px;margin:auto}.cen h2{font-size:clamp(38px,8vw,64px)}.cen .h{text-align:left;background:var(--yeso);color:#2a1610;padding:14px 18px;border-radius:3px;margin:16px 0}.cen .h b{display:block}.pre{color:#ffd58a;font-weight:700}
+#carga{font:26px Forum,serif}
+@media(max-width:620px) and (orientation:portrait){#objetivo{top:calc(100px + var(--st));max-width:60vw}.tactil #arma{right:auto;left:calc(14px + var(--sl));top:calc(206px + var(--st));padding:4px 12px}#avisos{width:88vw}#jefe{top:calc(262px + var(--st));width:70vw}#titular{top:30%}#inicio .bs button{width:100%}}
+@media(max-height:460px){#objetivo{top:calc(92px + var(--st));font-size:15px;line-height:1.2}#portada h1{font-size:58px}#portada .s{margin:2px 0 10px}#inicio p{display:none}#diT{font-size:18px;min-height:0}#rI{float:left;width:150px;margin:4px 16px 8px 0}.cen h2{font-size:34px}.cen .h{overflow:hidden}#rN{margin:6px 0}#dialogo.con #diP{width:96px}#dialogo.con #diP.esc{width:150px}#titular{top:10%}.tactil #avisos{bottom:calc(96px + var(--sb));width:40vw}.tactil #acc{bottom:calc(20px + var(--sb));max-width:34vw}.tactil #mantC{bottom:calc(12px + var(--sb))}.tactil #ayuda{bottom:auto;top:calc(70px + var(--st));width:40vw;left:55%}.cen .h{margin:8px 0;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="lienzo"></canvas><div id="sol"></div><div id="vin"></div>
+<div id="hud" hidden>
+  <div id="est"><div class="barra"><i id="vida"></i></div><div class="barra a"><i id="aliento"></i></div><p><img id="bolsaI" alt="Sestercios"><span id="din">0</span><img id="piedraI" alt="Piedras"><span id="pie">0</span></p><div id="infamia" hidden><span id="infN"></span></div></div>
+  <div id="objetivo" hidden><div id="objT"></div><div id="objS"></div></div>
+  <canvas id="mini" width="320" height="320" aria-label="Minimapa"></canvas><button id="bMenu">Menú</button>
+  <div id="jefe" hidden><b></b><div><i></i></div></div><div id="rival" hidden><i></i></div><div id="flota"></div><div id="ayuda"></div><div id="avisos" aria-live="polite"></div><div id="titular"></div>
+  <div id="acc" hidden></div><div id="mantC"><i id="mant"></i></div>
+  <button id="arma"><img id="armaI" alt="" hidden><span>Arma<b>Puños</b></span></button>
+  <button class="t" id="bAta" aria-label="Golpear"><svg viewBox="0 0 24 24"><path d="M20 3l-1 5-10 10-3-3L16 5zM4 13l7 7M7 17l-4 4"/></svg></button>
+  <button class="t" id="bBlo" aria-label="Bloquear"><svg viewBox="0 0 24 24"><path d="M12 3c3 2 5 2 8 2 0 8-2 13-8 16C6 18 4 13 4 5c3 0 5 0 8-2zM12 8v8M9 12h6"/></svg></button>
+  <button class="t" id="bEsq" aria-label="Esquivar"><svg viewBox="0 0 24 24"><path d="M4 14a8 8 0 1 1 5 6M4 14l-2-4M4 14l4-2"/></svg></button>
+  <button class="t" id="bSal" aria-label="Saltar o trepar"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button>
+  <button class="t" id="bPie" aria-label="Lanzar piedra"><svg viewBox="0 0 24 24"><path d="M5 15l2-7 6-3 6 4 0 7-6 3z"/></svg></button>
+  <button class="t" id="bAcc" aria-label="Acción" hidden><svg viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v8c0 5-2 7-6 7-3 0-4-2-7-7 0-2 2-2 4 0z"/></svg></button>
+</div>
+<div id="palanca"><div id="pomo"></div></div>
+<div id="dialogo" hidden><img id="diP" alt="" hidden><div id="diN"></div><p id="diT"></p><div id="diO"></div><span id="diS">Continuar ▸</span></div>
+<div id="portada"><h1>Collegium</h1><p class="s">Roma, 58-27 a. C. La República se hunde. Tu barrio, no.</p>
+  <div id="carga">Levantando la ciudad…</div>
+  <div id="inicio" hidden><div class="bs"><button id="bCon" hidden>Continuar<small></small></button><button id="bNue">Nueva partida</button></div>
+  <label>Dificultad <select id="sDif"><option value="0">Fácil</option><option value="1" selected>Normal</option><option value="2">Difícil</option></select></label>
+  <p>Violencia de aventuras, sin sangre. En el móvil se juega mejor en horizontal.</p></div></div>
+<div id="menu" class="cap" hidden><header><nav id="mNav"></nav><span id="mD"></span><button id="mX">Seguir jugando</button></header><div id="mC"></div></div>
+<div id="derrota" class="cap cen" hidden><div><h2>Has caído</h2><p id="dMot"></p><button id="bLev">Levantarse</button></div></div>
+<div id="resumen" class="cap cen" hidden><div><span id="rF"></span><h2 id="rT"></h2><img id="rI" alt="" hidden><span id="rP" class="pre"></span><div class="h"><b>Lo que ocurrió de verdad</b><span id="rH"></span></div><p id="rN"></p><button id="rS">Continuar</button></div></div>
+<script src="js/three.min.js"></script>
+<script src="js/imagenes.js"></script><script src="js/imagenes2.js"></script><script src="js/datos.js"></script><script src="js/mundo.js"></script><script src="js/texturas.js"></script><script src="js/sonido.js"></script><script src="js/figuras.js"></script><script src="js/adornos.js"></script><script src="js/gente.js"></script><script src="js/modelos.js"></script><script src="js/cuerpos.js"></script><script src="js/misiones.js"></script><script src="js/misiones2.js"></script><script src="js/juego.js"></script>
+</body></html>

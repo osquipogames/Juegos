@@ -101,6 +101,7 @@ dialog .no{min-height:48px;padding:0 16px;border:2px solid var(--line);border-ra
 const J=[
 {id:'nido-perdido',n:'El nido perdido',a:'215-66 millones de años',c:'',t:'accion',m:'Plataformas',d:'Una cría de velocirráptor busca sus huevos por el Triásico, el Jurásico y el Cretácico, hasta el último día de los dinosaurios.'},
 {id:'cuna-de-imperios',n:'Cuna de Imperios',a:'Desde el 4000 a. C.',c:'',t:'estrategia',m:'Estrategia por turnos',d:'Funda ciudades, investiga y lleva a tu civilización de la Edad del Bronce a las estrellas.'},
+{id:'collegium',n:'Collegium: las calles de Roma',a:'58-27 a. C.',c:'1',t:'accion',m:'Aventura en mundo abierto',d:'De las bandas de Clodio y Milón a Augusto: un antiguo legionario en las calles y la política de una Roma en 3D. 24 misiones, con lo que ocurrió de verdad tras cada una.'},
 {id:'cruz-y-media-luna',n:'La cruz y la media luna',a:'476-1492',c:'2',t:'estrategia',m:'Estrategia por turnos',d:'Mil años de Edad Media: visigodos, Bizancio, Al-Ándalus, las Cruzadas y los Reyes Católicos. Gráficos 3D, música y preguntas de Historia.'},
 {id:'era-de-los-castillos',n:'La era de los castillos',a:'476-1492',c:'2',t:'estrategia',m:'Estrategia en tiempo real',d:'Levanta tu aldea, avanza por cuatro edades y defiende el castillo con uno de los 22 pueblos.'},
 {id:'saga-del-norte',n:'Saga del Norte',a:'793-1066',c:'2',t:'accion',m:'Lucha, 1 o 2 jugadores',d:'Navega con los vikingos de Lindisfarne a Constantinopla y Vinlandia, al estilo de las recreativas de los 90.'},
@@ -113,15 +114,15 @@ const J=[
 {id:'ecos-de-la-particion',n:'Ecos de la partición',a:'1947-2025',c:'',t:'estrategia',m:'Estrategia por turnos',d:'Dirige la India o Pakistán desde la independencia y mantén el país unido y estable.'},
 {id:'metropoli',n:'Metrópoli',a:'Actualidad',c:'2',t:'estrategia',m:'Construcción de ciudades',d:'Eres alcalde o alcaldesa en la Comunidad de Madrid: planifica barrios, transporte y energía, y haz sostenible tu municipio.'}
 ];
-const F=[['Todos',()=>1],['2.º ESO',j=>j.c=='2'],['3.º ESO',j=>j.c=='3'],['4.º ESO',j=>j.c=='4'],['Estrategia',j=>j.t=='estrategia'],['Acción',j=>j.t=='accion']];
+const F=[['Todos',()=>1],['1.º ESO',j=>j.c=='1'],['2.º ESO',j=>j.c=='2'],['3.º ESO',j=>j.c=='3'],['4.º ESO',j=>j.c=='4'],['Estrategia',j=>j.t=='estrategia'],['Acción',j=>j.t=='accion']];
 const $=i=>document.getElementById(i);
-let f=0;try{f=+localStorage.getItem('portal-filtro')||0}catch{}
+let f=0;try{f=+localStorage.getItem('portal-filtro-2')||0}catch{}
 if(!F[f])f=0;
 function pinta(){
   $('filtros').innerHTML=F.map((x,i)=>`<button id="f${i}" aria-pressed="${i==f}">${x[0]}</button>`).join('');
   $('lista').innerHTML=J.filter(F[f][1]).map(j=>`<li><a class="im" href="#${j.id}" tabindex="-1" aria-hidden="true"><img src="portada/${j.id}.jpg" alt="" width="800" height="500" loading="lazy"></a><div class="an">${j.a}</div><h2>${j.n}</h2><p>${j.d}</p><p class="mt">${j.c?j.c+'.º ESO · ':''}${j.m}</p><div class="bt"><a class="go" href="#${j.id}" aria-label="Jugar a ${j.n}">Jugar</a>${j.en?`<a class="en" href="#${j.en}">Jugar en inglés</a>`:''}</div></li>`).join('');
 }
-$('filtros').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=+b.id.slice(1);try{localStorage.setItem('portal-filtro',f)}catch{}pinta();$('f'+f).focus()};
+$('filtros').onclick=e=>{const b=e.target.closest('button');if(!b)return;f=+b.id.slice(1);try{localStorage.setItem('portal-filtro-2',f)}catch{}pinta();$('f'+f).focus()};
 pinta();
 
 let abierto='',y=0;
